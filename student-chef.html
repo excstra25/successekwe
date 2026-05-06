@@ -1,0 +1,473 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Chef - Gourmet Food for Students</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #ffffff;
+            color: #1a1a1a;
+            line-height: 1.6;
+        }
+
+        /* NAVIGATION */
+        nav {
+            background: #000000;
+            padding: 1rem 1.5rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .logo {
+            font-size: 1.3rem;
+            font-weight: 700;
+            letter-spacing: 2px;
+            color: #d4af37;
+            text-transform: uppercase;
+        }
+
+        @media (min-width: 768px) {
+            .logo {
+                font-size: 1.5rem;
+                letter-spacing: 3px;
+            }
+
+            nav {
+                padding: 1.5rem 2rem;
+            }
+        }
+
+        .menu-toggle {
+            display: block;
+            background: none;
+            border: none;
+            color: #d4af37;
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+
+        @media (min-width: 768px) {
+            .menu-toggle {
+                display: none;
+            }
+        }
+
+        nav ul {
+            display: none;
+            list-style: none;
+            flex-direction: column;
+            position: absolute;
+            top: 60px;
+            left: 0;
+            right: 0;
+            background: #1a1a1a;
+            padding: 1rem;
+            gap: 0;
+        }
+
+        nav ul.active {
+            display: flex;
+        }
+
+        @media (min-width: 768px) {
+            nav ul {
+                display: flex;
+                position: static;
+                flex-direction: row;
+                background: transparent;
+                gap: 2.5rem;
+                padding: 0;
+            }
+        }
+
+        nav a {
+            color: #ffffff;
+            text-decoration: none;
+            font-size: 0.85rem;
+            letter-spacing: 1px;
+            transition: color 0.3s;
+            text-transform: uppercase;
+            display: block;
+            padding: 0.75rem 1.5rem;
+        }
+
+        @media (min-width: 768px) {
+            nav a {
+                font-size: 0.9rem;
+                padding: 0;
+            }
+        }
+
+        nav a:hover {
+            color: #d4af37;
+        }
+
+        /* HEADER */
+        .page-header {
+            background: linear-gradient(135deg, #000000 0%, #1a1a1a 100%);
+            color: #ffffff;
+            padding: 3rem 1.5rem;
+            text-align: center;
+            position: relative;
+        }
+
+        @media (min-width: 768px) {
+            .page-header {
+                padding: 5rem 2rem;
+            }
+        }
+
+        .page-header h1 {
+            font-size: 2.2rem;
+            font-weight: 300;
+            letter-spacing: 2px;
+            color: #d4af37;
+            margin-bottom: 0.5rem;
+        }
+
+        @media (min-width: 768px) {
+            .page-header h1 {
+                font-size: 3rem;
+            }
+        }
+
+        .page-header p {
+            font-size: 0.95rem;
+            color: #cccccc;
+            font-weight: 300;
+        }
+
+        @media (min-width: 768px) {
+            .page-header p {
+                font-size: 1.1rem;
+            }
+        }
+
+        /* CONTENT */
+        .content {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 3rem 1.5rem;
+        }
+
+        @media (min-width: 768px) {
+            .content {
+                padding: 5rem 2rem;
+            }
+        }
+
+        .venture-intro {
+            background: #f8f8f8;
+            padding: 2rem;
+            border-left: 4px solid #d4af37;
+            margin-bottom: 3rem;
+        }
+
+        @media (min-width: 768px) {
+            .venture-intro {
+                padding: 3rem;
+            }
+        }
+
+        .venture-intro h2 {
+            font-size: 1.6rem;
+            margin-bottom: 1rem;
+            color: #1a1a1a;
+            font-weight: 400;
+        }
+
+        @media (min-width: 768px) {
+            .venture-intro h2 {
+                font-size: 2rem;
+            }
+        }
+
+        .venture-intro p {
+            color: #666666;
+            margin-bottom: 1rem;
+            font-size: 0.95rem;
+            line-height: 1.8;
+        }
+
+        @media (min-width: 768px) {
+            .venture-intro p {
+                font-size: 1rem;
+            }
+        }
+
+        .venture-image {
+            width: 100%;
+            height: auto;
+            border-radius: 8px;
+            overflow: hidden;
+            margin: 3rem 0;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.15);
+        }
+
+        .venture-image img {
+            width: 100%;
+            height: auto;
+            display: block;
+            object-fit: cover;
+        }
+
+        .section {
+            margin-bottom: 3rem;
+        }
+
+        .section h2 {
+            font-size: 1.6rem;
+            margin-bottom: 1.5rem;
+            color: #1a1a1a;
+            font-weight: 400;
+            padding-bottom: 1rem;
+            border-bottom: 2px solid #d4af37;
+        }
+
+        @media (min-width: 768px) {
+            .section h2 {
+                font-size: 2rem;
+            }
+        }
+
+        .section p {
+            color: #666666;
+            margin-bottom: 1.5rem;
+            font-size: 0.95rem;
+            line-height: 1.8;
+        }
+
+        @media (min-width: 768px) {
+            .section p {
+                font-size: 1rem;
+            }
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        @media (min-width: 768px) {
+            .features-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 2rem;
+            }
+        }
+
+        .feature-card {
+            background: #f8f8f8;
+            padding: 1.5rem;
+            border-left: 4px solid #d4af37;
+        }
+
+        .feature-card h3 {
+            font-size: 1.1rem;
+            margin-bottom: 0.75rem;
+            color: #1a1a1a;
+            font-weight: 600;
+        }
+
+        .feature-card p {
+            font-size: 0.9rem;
+            color: #666666;
+        }
+
+        .cta-button {
+            display: inline-block;
+            background: #d4af37;
+            color: #000000;
+            padding: 1rem 2rem;
+            text-decoration: none;
+            font-weight: 600;
+            letter-spacing: 1px;
+            transition: all 0.3s;
+            border: 2px solid #d4af37;
+            text-transform: uppercase;
+            font-size: 0.9rem;
+            margin-top: 1.5rem;
+        }
+
+        @media (min-width: 768px) {
+            .cta-button:hover {
+                background: transparent;
+                color: #d4af37;
+            }
+        }
+
+        /* FOOTER */
+        footer {
+            background: #000000;
+            color: #ffffff;
+            padding: 2rem 1.5rem;
+            text-align: center;
+            border-top: 2px solid #d4af37;
+        }
+
+        @media (min-width: 768px) {
+            footer {
+                padding: 2rem;
+            }
+        }
+
+        footer p {
+            letter-spacing: 1px;
+            font-size: 0.85rem;
+        }
+
+        @media (min-width: 768px) {
+            footer p {
+                font-size: 0.9rem;
+            }
+        }
+
+        footer .social-links {
+            margin-top: 1rem;
+        }
+
+        footer a {
+            color: #d4af37;
+            text-decoration: none;
+            margin: 0 0.8rem;
+            transition: all 0.3s;
+            display: inline-block;
+            padding: 0.3rem;
+            font-size: 0.85rem;
+        }
+
+        @media (min-width: 768px) {
+            footer a {
+                margin: 0 1rem;
+                font-size: 0.9rem;
+            }
+
+            footer a:hover {
+                transform: scale(1.1);
+            }
+        }
+
+        .back-link {
+            display: inline-block;
+            margin-bottom: 2rem;
+            color: #d4af37;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.9rem;
+        }
+
+        .back-link:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+    <!-- NAVIGATION -->
+    <nav>
+        <div class="logo">Success Ekwe</div>
+        <button class="menu-toggle" id="menuToggle">☰</button>
+        <ul id="navMenu">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="about.html">About</a></li>
+            <li><a href="portfolio.html">Businesses</a></li>
+            <li><a href="contact.html">Get In Touch</a></li>
+        </ul>
+    </nav>
+
+    <!-- PAGE HEADER -->
+    <section class="page-header">
+        <h1>Student Chef</h1>
+        <p>Gourmet Food | Student-Friendly Prices | Premium Quality</p>
+    </section>
+
+    <!-- CONTENT -->
+    <section class="content">
+        <a href="index.html" class="back-link">← Back to Home</a>
+
+        <div class="venture-intro">
+            <h2>About Student Chef</h2>
+            <p>Student Chef delivers exceptional culinary experiences designed specifically for the student community. We believe gourmet food should be accessible to everyone pursuing their educational dreams, without compromising on quality or flavor.</p>
+        </div>
+
+        <div class="venture-image">
+            <img src="Screenshot_6-5-2026_191518_www.bing.com.jpeg" alt="Student Chef Meals">
+        </div>
+
+        <div class="section">
+            <h2>Our Mission</h2>
+            <p>At Student Chef, we're committed to providing nutritious, delicious, and affordable meals that fuel both body and mind. We understand the student lifestyle—busy schedules, tight budgets, and the need for convenience without sacrificing quality.</p>
+            <p>Our menu features innovative recipes created by culinary professionals, using fresh, premium ingredients. Every meal is designed to be satisfying, nutritious, and memorable.</p>
+        </div>
+
+        <div class="section">
+            <h2>Why Choose Student Chef</h2>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <h3>Affordable Pricing</h3>
+                    <p>Premium meals at student-friendly prices. No compromise on quality.</p>
+                </div>
+                <div class="feature-card">
+                    <h3>Fast & Convenient</h3>
+                    <p>Quick delivery options that fit your study schedule.</p>
+                </div>
+                <div class="feature-card">
+                    <h3>Nutritious Options</h3>
+                    <p>Balanced meals designed with student health in mind.</p>
+                </div>
+                <div class="feature-card">
+                    <h3>Diverse Menu</h3>
+                    <p>Variety of cuisines and dietary preferences available.</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="section">
+            <h2>Menu Highlights</h2>
+            <p>From comforting comfort food to exotic international cuisine, Student Chef offers a diverse menu that caters to different tastes and dietary preferences. Our rotating menu ensures fresh offerings while maintaining our commitment to quality ingredients.</p>
+            <p>Special dietary requirements? We've got you covered with vegan, vegetarian, gluten-free, and allergy-friendly options.</p>
+        </div>
+
+        <a href="contact.html" class="cta-button">Order Now</a>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        <p>&copy; 2026 Success Ekwe | All Rights Reserved</p>
+        <div class="social-links">
+            <a href="#">Instagram</a>
+            <a href="#">TikTok</a>
+            <a href="#">Email</a>
+        </div>
+    </footer>
+
+    <script>
+        const menuToggle = document.getElementById('menuToggle');
+        const navMenu = document.getElementById('navMenu');
+
+        menuToggle.addEventListener('click', () => {
+            navMenu.classList.toggle('active');
+        });
+
+        const navLinks = navMenu.querySelectorAll('a');
+        navLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                navMenu.classList.remove('active');
+            });
+        });
+    </script>
+</body>
+</html>

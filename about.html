@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Success Ekwe</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #ffffff;
+            color: #1a1a1a;
+            line-height: 1.6;
+        }
+
+        /* NAVIGATION */
+        nav {
+            background: #000000;
+            padding: 1rem 1.5rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .logo {
+            font-size: 1.3rem;
+            font-weight: 700;
+            letter-spacing: 2px;
+            color: #d4af37;
+            text-transform: uppercase;
+        }
+
+        @media (min-width: 768px) {
+            .logo {
+                font-size: 1.5rem;
+                letter-spacing: 3px;
+            }
+
+            nav {
+                padding: 1.5rem 2rem;
+            }
+        }
+
+        .menu-toggle {
+            display: block;
+            background: none;
+            border: none;
+            color: #d4af37;
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+
+        @media (min-width: 768px) {
+            .menu-toggle {
+                display: none;
+            }
+        }
+
+        nav ul {
+            display: none;
+            list-style: none;
+            flex-direction: column;
+            position: absolute;
+            top: 60px;
+            left: 0;
+            right: 0;
+            background: #1a1a1a;
+            padding: 1rem;
+            gap: 0;
+        }
+
+        nav ul.active {
+            display: flex;
+        }
+
+        @media (min-width: 768px) {
+            nav ul {
+                display: flex;
+                position: static;
+                flex-direction: row;
+                background: transparent;
+                gap: 2.5rem;
+                padding: 0;
+            }
+        }
+
+        nav a {
+            color: #ffffff;
+            text-decoration: none;
+            font-size: 0.85rem;
+            letter-spacing: 1px;
+            transition: color 0.3s;
+            text-transform: uppercase;
+            display: block;
+            padding: 0.75rem 1.5rem;
+        }
+
+        @media (min-width: 768px) {
+            nav a {
+                font-size: 0.9rem;
+                padding: 0;
+            }
+        }
+
+        nav a:hover {
+            color: #d4af37;
+        }
+
+        /* HEADER */
+        .page-header {
+            background: linear-gradient(135deg, #000000 0%, #1a1a1a 100%);
+            color: #ffffff;
+            padding: 3rem 1.5rem;
+            text-align: center;
+            position: relative;
+        }
+
+        @media (min-width: 768px) {
+            .page-header {
+                padding: 5rem 2rem;
+            }
+        }
+
+        .page-header h1 {
+            font-size: 2.2rem;
+            font-weight: 300;
+            letter-spacing: 2px;
+            color: #d4af37;
+            margin-bottom: 0.5rem;
+        }
+
+        @media (min-width: 768px) {
+            .page-header h1 {
+                font-size: 3rem;
+            }
+        }
+
+        .page-header p {
+            font-size: 0.95rem;
+            color: #cccccc;
+            font-weight: 300;
+        }
+
+        @media (min-width: 768px) {
+            .page-header p {
+                font-size: 1.1rem;
+            }
+        }
+
+        /* CONTENT */
+        .content {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 3rem 1.5rem;
+        }
+
+        @media (min-width: 768px) {
+            .content {
+                padding: 5rem 2rem;
+            }
+        }
+
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 3rem;
+            align-items: center;
+        }
+
+        @media (min-width: 768px) {
+            .about-grid {
+                grid-template-columns: 1fr 1fr;
+                gap: 4rem;
+            }
+        }
+
+        .about-image {
+            background: linear-gradient(135deg, #d4af37, #b8960d);
+            height: 300px;
+            border: 1px solid #ccc;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: rgba(255, 255, 255, 0.5);
+            font-size: 3rem;
+            border-radius: 8px;
+            overflow: hidden;
+        }
+
+        @media (min-width: 768px) {
+            .about-image {
+                height: 400px;
+            }
+        }
+
+        .about-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        .about-text h2 {
+            font-size: 1.6rem;
+            margin-bottom: 1.5rem;
+            color: #1a1a1a;
+            font-weight: 400;
+        }
+
+        @media (min-width: 768px) {
+            .about-text h2 {
+                font-size: 2rem;
+            }
+        }
+
+        .about-text p {
+            color: #666666;
+            margin-bottom: 1.5rem;
+            font-size: 0.95rem;
+            line-height: 1.8;
+        }
+
+        @media (min-width: 768px) {
+            .about-text p {
+                font-size: 1rem;
+            }
+        }
+
+        .values {
+            background: #f8f8f8;
+            padding: 2rem;
+            margin-top: 2rem;
+            border-left: 4px solid #d4af37;
+        }
+
+        @media (min-width: 768px) {
+            .values {
+                padding: 3rem;
+            }
+        }
+
+        .values h3 {
+            color: #d4af37;
+            margin-bottom: 1rem;
+            font-size: 1.2rem;
+            font-weight: 600;
+        }
+
+        .values ul {
+            list-style: none;
+            padding-left: 0;
+        }
+
+        .values li {
+            padding: 0.5rem 0;
+            padding-left: 1.5rem;
+            position: relative;
+            color: #666666;
+        }
+
+        .values li::before {
+            content: '✓';
+            position: absolute;
+            left: 0;
+            color: #d4af37;
+            font-weight: bold;
+        }
+
+        /* FOOTER */
+        footer {
+            background: #000000;
+            color: #ffffff;
+            padding: 2rem 1.5rem;
+            text-align: center;
+            border-top: 2px solid #d4af37;
+        }
+
+        @media (min-width: 768px) {
+            footer {
+                padding: 2rem;
+            }
+        }
+
+        footer p {
+            letter-spacing: 1px;
+            font-size: 0.85rem;
+        }
+
+        @media (min-width: 768px) {
+            footer p {
+                font-size: 0.9rem;
+            }
+        }
+
+        footer .social-links {
+            margin-top: 1rem;
+        }
+
+        footer a {
+            color: #d4af37;
+            text-decoration: none;
+            margin: 0 0.8rem;
+            transition: all 0.3s;
+            display: inline-block;
+            padding: 0.3rem;
+            font-size: 0.85rem;
+        }
+
+        @media (min-width: 768px) {
+            footer a {
+                margin: 0 1rem;
+                font-size: 0.9rem;
+            }
+
+            footer a:hover {
+                transform: scale(1.1);
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- NAVIGATION -->
+    <nav>
+        <div class="logo">Success Ekwe</div>
+        <button class="menu-toggle" id="menuToggle">☰</button>
+        <ul id="navMenu">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="about.html">About</a></li>
+            <li><a href="portfolio.html">Businesses</a></li>
+            <li><a href="contact.html">Get In Touch</a></li>
+        </ul>
+    </nav>
+
+    <!-- PAGE HEADER -->
+    <section class="page-header">
+        <h1>About Success Ekwe</h1>
+        <p>Entrepreneur, Creator, and Visionary</p>
+    </section>
+
+    <!-- CONTENT -->
+    <section class="content">
+        <div class="about-grid">
+            <div class="about-image">
+                <img src="Screenshot_6-5-2026_191518_www.bing.com.jpeg" alt="Success Ekwe">
+            </div>
+            <div class="about-text">
+                <h2>Who I Am</h2>
+                <p>I'm Success Ekwe, an entrepreneur and creative visionary dedicated to building luxury brands that challenge the ordinary and celebrate excellence.</p>
+                <p>With a passion for quality, innovation, and authentic storytelling, I've launched and grown multiple successful ventures across fashion, food, content creation, and lifestyle sectors.</p>
+                <p>My journey is driven by one core belief: luxury and excellence should be accessible to everyone who appreciates quality.</p>
+                
+                <div class="values">
+                    <h3>My Values</h3>
+                    <ul>
+                        <li>Quality over quantity</li>
+                        <li>Authenticity in all endeavors</li>
+                        <li>Accessibility without compromise</li>
+                        <li>Continuous innovation</li>
+                        <li>Community and collaboration</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <div class="about-grid" style="margin-top: 4rem;">
+            <div class="about-text">
+                <h2>My Mission</h2>
+                <p>To create exceptional experiences and products that elevate the everyday lives of people who value quality and authenticity.</p>
+                <p>Through my ventures, I aim to prove that luxury doesn't require compromise. Every business I build reflects my commitment to excellence, creativity, and customer satisfaction.</p>
+                <p>Whether it's fashion, food, or content, each venture is carefully curated to deliver value, inspiration, and delight to my community.</p>
+            </div>
+            <div class="about-image">
+                <img src="Screenshot_6-5-2026_191518_www.bing.com.jpeg" alt="Success Ekwe - Visionary">
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        <p>&copy; 2026 Success Ekwe | All Rights Reserved</p>
+        <div class="social-links">
+            <a href="#">Instagram</a>
+            <a href="#">TikTok</a>
+            <a href="#">Email</a>
+        </div>
+    </footer>
+
+    <script>
+        const menuToggle = document.getElementById('menuToggle');
+        const navMenu = document.getElementById('navMenu');
+
+        menuToggle.addEventListener('click', () => {
+            navMenu.classList.toggle('active');
+        });
+
+        const navLinks = navMenu.querySelectorAll('a');
+        navLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                navMenu.classList.remove('active');
+            });
+        });
+    </script>
+</body>
+</html>
